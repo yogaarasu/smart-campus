@@ -1,0 +1,23 @@
+server:
+  port: ${SERVER_PORT:8080}
+spring:
+  application.name: smart-campus
+  data.mongodb:
+    uri: ${MONGODB_URI}            # required: set in backend/.env
+    auto-index-creation: true
+  servlet.multipart:
+    max-file-size: 2MB
+    max-request-size: 3MB
+app:
+  college-name: ${COLLEGE_NAME:Smart Campus College}
+  jwt:
+    secret: ${JWT_SECRET}          # required, 32+ characters
+    expiry-minutes: ${JWT_EXPIRY_MINUTES:480}
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173}
+  upload-dir: ${UPLOAD_DIR:./uploads}
+  public-base-url: ${PUBLIC_BASE_URL:http://localhost:5173}
+  seed:
+    principal-username: ${PRINCIPAL_USERNAME:principal}
+    principal-password: ${PRINCIPAL_PASSWORD}   # required: set in backend/.env
+    principal-password-reset: ${PRINCIPAL_PASSWORD_RESET:false}
+  zone: ${APP_ZONE:Asia/Kolkata}
